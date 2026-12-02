@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass{article}
 \usepackage{multirow}
 \usepackage[letterpaper, margin=0.5in]{geometry}
 \usepackage{enumitem}
@@ -28,17 +28,51 @@
 
 Dear Hiring Manager,
 
-\section{Describe a workshop, tutorial, or training you designed or led. How did you decide what to include, and how did you know whether people learned the material?}
+\vspace{10pt}
 
-- Lecture on floating point numbers last year UWSEDS
+From my very first interaction with the eScience Institute at the University of Washington, I was drawn in by the institute's dedication to working on the front lines of supporting and educating scientists on software engineering.
+From my experience being a teaching assistant for eScience's Software Development for Data Scientists course, it's become clear to me how the practice of software development is rapidly changing thanks to the release of Generative AI tools on the world and just how much work there is to do to adapt to this new world, find new ways to teach and encourage collaboration, and develop best practices for developing scientific software in the age of LLMs.
+As there is no place I'd rather do that work than the eScience Institute, I'm excited to be applying to the AI Research Engineer role at eScience.
 
-\section{Tell us about an AI or data pipeline you built. What tradeoffs did you make, and what would you do differently today?}
+Last year as a teaching assistant for CSE 583: Software Development For Data Scientists, I designed and taught a lecture in class on floating point numbers.
+In this course, our goal is to teach graduate students across the university without a computer science or software engineering background the essential methods and tools for building software through a quarter-long data-driven software project.
+Working with floating point numbers is an essential skill for working on data-driven software projects―in our course, in research, and in industry.
+Because this class is very practical, I went into my lecture knowing that the key takeaways had to be a conceptual understanding of what floating point numbers are, how to work with them, and what some common misconceptions and misunderstandings of floating point numbers are.
+In doing so, I glossed over technical details of the IEEE 754 standard since (although the standard is very cool) understanding its intricacies isn't necessary for the majority of data scientists.
+To help students learn, I built up to talking about floating points by getting them to first think deeply through soliciting active participation about how we humans think about numbers in our base ten system, then introducing binary, next moving on to base ten exponents, and finally discussing floating points.
+Throughout my lecture, I checked to make sure the students were following by asking direct questions about the material we were covering, not moving on until students answered, and stopping periodically to give students time to ask questions.
+In the future, I would like to have an anonymous way for students to ask questions and get clarifications during the lecture, but there wasn't time to build that infrastructure before teaching.
 
-- T7Map pipeline
+As part of Dr. Pinglay's lab at the Seattle Hub for Synthetic Biology, I built a data pipeline for mapping genome insertions to their locations in a reference genome.
+In this project, wet lab researchers inserted pieces of DNA into a cell's genome at random locations.
+When these pieces of DNA are inserted, we're able to use a protein to read DNA on either side of the inserted piece.
+This gives us ``landmarks'' on either side of the inserted piece of DNA that we can use to identify where the DNA was inserted.
+This process involves multiple cleaning and data filtering steps to go from raw DNA sequencing reads to a final coordinate in the cell's genome.
 
-\section{Why does a role centered on supporting others' research and learning appeal to you compared with a role focused on your own research agenda?}
+I based my pipeline off of a number of bash scripts that other lab members had made, often with the help of LLMs.
+While earlier attempts at a pipeline ``worked'' on individual lab members' data, they couldn't be reused on other data without serious retooling.
+This led them to simply use an LLM to regenerate the entire script every time they needed to use it on new data or make a simple change to it.
+As a result, no lasting trust could be built in any given pipeline or the results produced by it.
+Therefore, I built my pipeline with the following requirements: 1) the pipeline had to be portable between users and machines, 2) the pipeline had to be reusable, and 3) the pipeline had to be maintainable.
+The result was a executable program written in Python that was configurable to each user's analysis, negating the need for many, separate pipelines and allowing a single program to be tested over time and trusted to produce correct results.
+The biggest drawback of this was the long development time for the pipeline.
+If I were to redo this project today, I could use an LLM-based tool to build the program off of very specific technical specifications and using a harness that would ensure that the generated pipeline follows the three key requirements I previously mentioned.
+
+A role centered on supporting others' research and learning appeals to me because I want to teach.
+I came into academia with the goal of primarily teaching as my career.
+And as Generative AI has become more common throughout academic research, the challenges scientists face when building software have been exacerbated and become more ubiquitous.
+If scientific programming was littered with foot-guns before, it's now full of hidden rocket launchers ready to blow off researchers' legs without them knowing what hit them.
+While research towards these new challenges facing scientific software engineering and education is undeniably valuable, I believe that it's much more important and impactful to be doing the educational and mentoring work in the communities struggling through this brave new world.
+And beyond that, I believe that being engaged with teaching and supporting in those communities will be how novel insights on how to improve education and tools for scientific programming and on how to work in a world of LLM-generated code will emerge.
+
+In the past two years, I've had the opportunity to work with eScience professors in teaching software development to non-computer scientists in two iterations of CSE 583.
+I would love to continue to support eScience's mission to advance data-driven research through educational projects and collaborative work with scientists.
+Thank you very much for your time and consideration.
+
+\vspace{10pt}
 
 Sincerely,
+
 Eleftheria Anastasia Beres
 
 \end{document}
